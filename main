@@ -35,7 +35,11 @@ if [ -z "$LGN_LH" ]; then
     if [ ! -f "$THAL_MGZ" ] || [ "$FORCE" == "true" ]; then
         echo "[main] ThalamicNuclei.v12.T1.FSvoxelSpace.mgz not found — running segmentThalamicNuclei.sh"
         [ -z "$FREESURFER_LICENSE" ] && echo "[ERROR] FREESURFER_LICENSE env var not set" && exit 1
-        cat "$FREESURFER_LICENSE" > license.txt
+        if [ -f "$FREESURFER_LICENSE" ]; then
+            cat -- "$FREESURFER_LICENSE" > license.txt
+        else
+            printf '%s\n' "$FREESURFER_LICENSE" > license.txt
+        fi
         mkdir -p "${WORK_DIR}/freesurfer_subject"
         cp -R "${FREESURFER}"/* "${WORK_DIR}/freesurfer_subject/"
         singularity exec -e \
